@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Three Are One God Church | Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #c6dbef, #9ecae1);
+  color: #333;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== EVENTS SECTION ===== */
+.events-section {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+  animation: fadeUp 1s ease;
+}
+
+/* ===== TABS ===== */
+.event-tabs {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid rgba(255,255,255,0.5);
+}
+
+.event-tabs a {
+  padding-bottom: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #1f4e79;
+  position: relative;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.event-tabs a.active {
+  color: #2563eb;
+}
+
+.event-tabs a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+}
+
+/* ===== EVENT GRID ===== */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ===== EVENT CARD ===== */
+.event-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  animation: fadeUp 1s ease;
+  transition: transform 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-image {
+  position: relative;
+  height: 160px;
+}
+
+.event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff;
+  color: #2563eb;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+.event-content {
+  padding: 18px;
+}
+
+.event-content h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #000;
+}
+
+.event-content p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.event-info {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.event-info i {
+  color: #2563eb;
+  margin-right: 6px;
+}
+
+.register-btn {
+  margin-top: 12px;
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.register-btn.ended {
+  background: #ccc;
+  color: #666;
+  cursor: not-allowed;
+  pointer-events: none;
+  text-align: center;
+  display: block;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ===== SPECIFIC CHURCH-WIDE SIZE ===== */
+.event-card.church-wide {
+  transform: scale(0.95); /* slightly smaller */
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .event-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .event-content h3 { font-size: 15px; }
+  .event-content p, .event-info, .register-btn { font-size: 12px; }
+  .event-image { height: 140px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<!-- ===== EVENTS ===== -->
+<section class="events-section">
+
+  <!-- TABS -->
+  <div class="event-tabs">
+    <a class="tab active" data-category="upcoming-events">Upcoming Events</a>
+    <a class="tab" data-category="church-wide">Church-wide</a>
+    <a class="tab" data-category="branch-events">Branch Events</a>
+    <a class="tab" data-category="past-events">Past Events</a>
+  </div>
+
+  <!-- EVENT GRID -->
+  <div class="event-grid">
+
+    <!-- Upcoming Events: all except past -->
+    <div class="event-card" data-category="upcoming-events">
+      <div class="event-image">
+        <img src="assets/images/event4.jpg" alt="Youth Summit">
+        <span class="event-tag">Youth Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Youth Leadership Summit</h3>
+        <p>Two-day leadership training and empowerment conference for young leaders.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> Feb 15–16, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 9:00 AM - 5:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+
+    <!-- Church-wide Events -->
+    <div class="event-card church-wide" data-category="church-wide">
+      <div class="event-image">
+        <img src="assets/images/event1.jpg" alt="Bible Study">
+        <span class="event-tag">Church-wide</span>
+      </div>
+      <div class="event-content">
+        <h3>Bible Study</h3>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> April 20, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 8:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> All Branches</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+     <div class="event-card church-wide" data-category="church-wide">
+      <div class="event-image">
+        <img src="assets/images/event1.jpg" alt="Bible Study">
+        <span class="event-tag">Church-wide</span>
+      </div>
+      <div class="event-content">
+        <h3>Bible Study</h3>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> April 20, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 8:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> All Branches</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+     <div class="event-card church-wide" data-category="church-wide">
+      <div class="event-image">
+        <img src="assets/images/event1.jpg" alt="Bible Study">
+        <span class="event-tag">Church-wide</span>
+      </div>
+      <div class="event-content">
+        <h3>Bible Study</h3>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <p>Join us for a powerful Bible study and fellowship.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> April 20, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 8:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> All Branches</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+
+    <!-- Branch Event -->
+    <div class="event-card" data-category="branch-events">
+      <div class="event-image">
+        <img src="assets/images/event3.jpg" alt="Youth Branch Event">
+        <span class="event-tag">Branch Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Youth Branch Gathering</h3>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> Mar 10, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 9:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+    <div class="event-card" data-category="branch-events">
+      <div class="event-image">
+        <img src="assets/images/event3.jpg" alt="Youth Branch Event">
+        <span class="event-tag">Branch Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Youth Branch Gathering</h3>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> Mar 10, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 9:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+    <div class="event-card" data-category="branch-events">
+      <div class="event-image">
+        <img src="assets/images/event3.jpg" alt="Youth Branch Event">
+        <span class="event-tag">Branch Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Youth Branch Gathering</h3>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <p>Branch-based leadership and fellowship gathering.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> Mar 10, 2026</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 9:00 AM - 12:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <a href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" class="register-btn">Register Now</a>
+      </div>
+    </div>
+
+    <!-- Past Event -->
+    <div class="event-card" data-category="past-events">
+      <div class="event-image">
+        <img src=assets/images/event5.jpg" alt="Thanksgiving Youth Party">
+        <span class="event-tag">Past Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Thanksgiving Youth Party</h3>
+        <p>A fun and meaningful gathering for our youth to celebrate Thanksgiving together.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> December 15, 2025</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 3:00 PM - 8:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <span class="register-btn ended">Event Ended</span>
+      </div>
+    </div>
+     <div class="event-card" data-category="past-events">
+      <div class="event-image">
+        <img src="assets/images/event5.jpg" alt="Thanksgiving Youth Party">
+        <span class="event-tag">Past Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Thanksgiving Youth Party</h3>
+        <p>A fun and meaningful gathering for our youth to celebrate Thanksgiving together.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> December 15, 2025</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 3:00 PM - 8:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <span class="register-btn ended">Event Ended</span>
+      </div>
+    </div>
+     <div class="event-card" data-category="past-events">
+      <div class="event-image">
+        <img src="assets/images/event5.jpg" alt="Thanksgiving Youth Party">
+        <span class="event-tag">Past Event</span>
+      </div>
+      <div class="event-content">
+        <h3>Thanksgiving Youth Party</h3>
+        <p>A fun and meaningful gathering for our youth to celebrate Thanksgiving together.</p>
+        <div class="event-info"><i class="fas fa-calendar"></i> December 15, 2025</div>
+        <div class="event-info"><i class="fas fa-clock"></i> 3:00 PM - 8:00 PM</div>
+        <div class="event-info"><i class="fas fa-location-dot"></i> Parañaque Branch</div>
+        <span class="register-btn ended">Event Ended</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== TAB SWITCHING SCRIPT ===== -->
+<script>
+const tabs = document.querySelectorAll('.event-tabs .tab');
+const cards = document.querySelectorAll('.event-card');
+
+function showCards(category) {
+  cards.forEach(card => {
+    // Upcoming Events tab shows all except past events
+    if(category === 'upcoming-events') {
+      card.style.display = card.dataset.category !== 'past-events' ? 'block' : 'none';
+    } else {
+      card.style.display = card.dataset.category === category ? 'block' : 'none';
+    }
+  });
+}
+
+// Show upcoming events by default
+showCards('upcoming-events');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const category = tab.dataset.category;
+    showCards(category);
+  });
+});
+</script>
+
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+       background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Three Are One God Church | Leadership</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+
+   body {
+     /* Change background from white to gradient */
+    background: linear-gradient(135deg, #c6dbef, #6baed6);
+    color: #333; /* keep text readable */
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  0% {opacity:0; transform: translateY(20px);}
+  100% {opacity:1; transform: translateY(0);}
+}
+
+.box {
+  animation: fadeInUp 0.8s ease forwards;
+  opacity: 0;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.box:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== SENIOR PASTOR ===== */
+.profile-card {
+  max-width: 950px;
+  margin: 50px auto;
+  background: #fff;
+  border-radius: 15px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 4px 25px rgba(0,0,0,.1);
+}
+
+.profile-left {
+  width: 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-square {
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+}
+
+.avatar-square img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* zoom out so full image is seen */
+  border-radius: 0; /* square shape */
+  transition: transform 0.3s;
+}
+
+.avatar-square:hover img {
+  transform: scale(1.05);
+}
+
+.profile-right {
+  width: 60%;
+  padding: 40px;
+}
+
+.profile-title {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.profile-subtitle {
+  color: #2b6eff;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.contact-info {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #2b6eff;
+  font-size: 14px;
+}
+
+/* ===== TITLES ===== */
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 80px 0 40px;
+  color: #fff;
+}
+
+/* ===== OFFICERS ===== */
+.officers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.officer-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+.officer-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.officer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== LEADERS ===== */
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 80px;
+}
+
+.leader-card {
+  background: #fff;
+  padding: 30px 15px;
+  border-radius: 12px;
+  text-align: center;
+  transition: .2s;
+}
+
+.leader-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.leader-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  overflow: hidden;
+}
+
+.leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.role {
+  color: #2b6eff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dept {
+  font-size: 11px;
+  color: #777;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:992px){
+  .officers-grid, .leaders-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px){
+  .profile-card {
+    flex-direction: column;
+  }
+  .profile-left, .profile-right {
+    width: 100%;
+  }
+  .officers-grid, .leaders-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<div class="container">
+  <!-- Pastor Profile -->
+  <div class="profile-card box">
+    <div class="profile-left">
+      <div class="avatar-square">
+        <img src="assets/images/pastor.jpg" alt="Pastor Crisanto Ravadeniera">
+      </div>
+    </div>
+    <div class="profile-right">
+      <h1 class="profile-title">Pastor Crisanto Ravadeniera</h1>
+      <span class="profile-subtitle">Senior Pastor</span>
+      <p>Pastor Crisanto has been leading The Three Are One God Church since 1990.</p>
+      <div class="contact-info">
+        <span><i class="fas fa-envelope"></i> pastor.crisanto@gracechurch.ph</span>
+        <span><i class="fas fa-phone"></i> +63 917 123 4567</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local Church Pastors  -->
+  <h2 class="section-title">Local Church Pastors</h2>
+  <div class="leaders-grid">
+    <div class="leader-card box">
+      <div class="leader-photo"><img src="mark.jpg" alt="Mark Santos"></div>
+      <p class="name">Mark Santos</p>
+      <p class="role">Youth Ministry</p>
+      <p class="dept">All Branches</p>
+    </div>
+    <div class="leader-card box">
+      <div class="leader-photo"><img src="grace.jpg" alt="Grace Tan"></div>
+      <p class="name">Grace Tan</p>
+      <p class="role">Children's Ministry</p>
+      <p class="dept">All Branches</p>
+    </div>
+    <div class="leader-card box">
+      <div class="leader-photo"><img src="daniel.jpg" alt="Daniel Rivera"></div>
+      <p class="name">Daniel Rivera</p>
+      <p class="role">Worship Team</p>
+      <p class="dept">Agoncillo</p>
+    </div>
+    <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p>
+      
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p>
+      
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p>
+      
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+     <div class="leader-card box">
+      <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+      <p class="name">Anna Cruz</p>
+      <p class="role">Women's Ministry</p>
+      <p class="dept">All Branches</p> 
+    </div>
+  </div>
+</div>
+
+
+ <!-- Church Officers -->
+<h2 class="section-title">Church Officers</h2>
+<div class="officers-grid">
+  <!-- Example: 15 Officers -->
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="roberto.jpg" alt="Roberto Fernandez"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Roberto Fernandez</p>
+      <p class="role text-muted">Church Administrator</p>
+      <p class="dept small">Administration</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="maria.jpg" alt="Maria Garcia"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Maria Garcia</p>
+      <p class="role text-muted">Finance Director</p>
+      <p class="dept small">Finance</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="antonio.jpg" alt="Antonio Lopez"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Antonio Lopez</p>
+      <p class="role text-muted">Facilities Manager</p>
+      <p class="dept small">Operations</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="carmen.jpg" alt="Carmen Villanueva"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Carmen Villanueva</p>
+      <p class="role text-muted">Communications Director</p>
+      <p class="dept small">Communications</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="jose.jpg" alt="Jose Aquino"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Jose Aquino</p>
+      <p class="role text-muted">IT Coordinator</p>
+      <p class="dept small">Technology</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="rosa.jpg" alt="Rosa Martinez"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Rosa Martinez</p>
+      <p class="role text-muted">Volunteer Coordinator</p>
+      <p class="dept small">Ministry Support</p>
+    </div>
+  </div>
+  <!-- Add 9 more placeholders for Church Officers -->
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer7.jpg" alt="Officer 7"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 7</p>
+      <p class="role text-muted">Role 7</p>
+      <p class="dept small">Dept 7</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer8.jpg" alt="Officer 8"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 8</p>
+      <p class="role text-muted">Role 8</p>
+      <p class="dept small">Dept 8</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer9.jpg" alt="Officer 9"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 9</p>
+      <p class="role text-muted">Role 9</p>
+      <p class="dept small">Dept 9</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer10.jpg" alt="Officer 10"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 10</p>
+      <p class="role text-muted">Role 10</p>
+      <p class="dept small">Dept 10</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer11.jpg" alt="Officer 11"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 11</p>
+      <p class="role text-muted">Role 11</p>
+      <p class="dept small">Dept 11</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer12.jpg" alt="Officer 12"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 12</p>
+      <p class="role text-muted">Role 12</p>
+      <p class="dept small">Dept 12</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer13.jpg" alt="Officer 13"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 13</p>
+      <p class="role text-muted">Role 13</p>
+      <p class="dept small">Dept 13</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer14.jpg" alt="Officer 14"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 14</p>
+      <p class="role text-muted">Role 14</p>
+      <p class="dept small">Dept 14</p>
+    </div>
+  </div>
+  <div class="officer-card box col-md-4 mb-4 card d-flex align-items-center">
+    <div class="officer-photo me-3"><img src="officer15.jpg" alt="Officer 15"></div>
+    <div class="card-body">
+      <p class="name card-title fw-bold">Officer 15</p>
+      <p class="role text-muted">Role 15</p>
+      <p class="dept small">Dept 15</p>
+    </div>
+  </div>
+</div>
+
+<!-- Ministry Leaders -->
+<h2 class="section-title">Ministry Leaders</h2>
+<div class="leaders-grid">
+  <!-- Example: 20 Leaders -->
+  <div class="leader-card box">
+    <div class="leader-photo"><img src="mark.jpg" alt="Mark Santos"></div>
+    <p class="name">Mark Santos</p>
+    <p class="role">Youth Ministry</p>
+    <p class="dept">All Branches</p>
+  </div>
+  <div class="leader-card box">
+    <div class="leader-photo"><img src="grace.jpg" alt="Grace Tan"></div>
+    <p class="name">Grace Tan</p>
+    <p class="role">Children's Ministry</p>
+    <p class="dept">All Branches</p>
+  </div>
+  <div class="leader-card box">
+    <div class="leader-photo"><img src="daniel.jpg" alt="Daniel Rivera"></div>
+    <p class="name">Daniel Rivera</p>
+    <p class="role">Worship Team</p>
+    <p class="dept">Agoncillo</p>
+  </div>
+  <div class="leader-card box">
+    <div class="leader-photo"><img src="anna.jpg" alt="Anna Cruz"></div>
+    <p class="name">Anna Cruz</p>
+    <p class="role">Women's Ministry</p>
+    <p class="dept">All Branches</p>
+  </div>
+  <!-- 16 more placeholder leaders -->
+  <!-- Repeat with placeholder images and names like "Leader 5", "Leader 6", etc. -->
+  <!-- Example: -->
+  <div class="leader-card box">
+    <div class="leader-photo"><img src="leader5.jpg" alt="Leader 5"></div>
+    <p class="name">Leader 5</p>
+    <p class="role">Role 5</p>
+    <p class="dept">Branch 5</p>
+  </div>
+  <!-- Continue until 20 leaders -->
+</div>
+
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+       background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>

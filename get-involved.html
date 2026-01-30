@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Three Are One God Church | Get Involved</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+   body {
+     /* Change background from white to gradient */
+    background: linear-gradient(135deg, #c6dbef, #6baed6);
+    color: #333; /* keep text readable */
+}
+
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CARD GRID ===== */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    animation: fadeUp 1s ease;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #c6dbef, #6baed6);
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-box {
+    font-size: 30px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content p {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.check-list {
+    list-style: none;
+    margin-bottom: 15px;
+    padding-left: 0;
+}
+
+.check-list li {
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.check-list li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: #6baed6;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    margin-top: auto;
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    background: linear-gradient(135deg, #c6dbef, #6baed6);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    .card-header h2 {
+        font-size: 16px;
+    }
+    .card-content p, .check-list li, .btn {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<!-- ===== CARD GRID ===== -->
+<div class="card-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-box">👤+</div>
+            <h2>Become a Member</h2>
+        </div>
+        <div class="card-content">
+            <p>Join our church family and become part of our community. Membership includes voting rights, leadership opportunities, and deeper involvement in church life.</p>
+            <ul class="check-list">
+                <li>Weekly Bible studies</li>
+                <li>Member events & retreats</li>
+                <li>Leadership opportunities</li>
+                <li>Discipleship programs</li>
+            </ul>
+            <!-- Google Form Link -->
+            <a href="YOUR_GOOGLE_FORM_LINK_FOR_MEMBERSHIP" target="_blank" class="btn">Sign Up Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-box">🤝</div>
+            <h2>Volunteer</h2>
+        </div>
+        <div class="card-content">
+            <p>Use your God-given talents to serve others. We have opportunities in worship, hospitality, children's ministry, tech, and more.</p>
+            <ul class="check-list">
+                <li>Serve weekly or monthly</li>
+                <li>Training provided</li>
+                <li>Flexible schedules</li>
+                <li>Make lasting impact</li>
+            </ul>
+            <a href="YOUR_GOOGLE_FORM_LINK_FOR_VOLUNTEER" target="_blank" class="btn">Sign Up Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-box">💧</div>
+            <h2>Get Baptized</h2>
+        </div>
+        <div class="card-content">
+            <p>Take the next step in your faith journey. Baptism is a public declaration of your faith in Jesus Christ and commitment to follow Him.</p>
+            <ul class="check-list">
+                <li>Pre-baptism classes</li>
+                <li>Family-friendly ceremonies</li>
+                <li>Multiple dates available</li>
+                <li>Certificate of baptism</li>
+            </ul>
+            <a href="YOUR_GOOGLE_FORM_LINK_FOR_BAPTISM" target="_blank" class="btn">Sign Up Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="icon-box">📖</div>
+            <h2>Discipleship Classes</h2>
+        </div>
+        <div class="card-content">
+            <p>Grow deeper in your faith through our structured discipleship programs designed for spiritual growth at every level.</p>
+            <ul class="check-list">
+                <li>New believers course</li>
+                <li>Bible study methods</li>
+                <li>Leadership training</li>
+                <li>Mentorship programs</li>
+            </ul>
+            <a href="YOUR_GOOGLE_FORM_LINK_FOR_DISCIPLESHIP" target="_blank" class="btn">Sign Up Now</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="footer-left">
+        <h3>The Three Are One God Church</h3>
+        <p>Loving God, Loving People and Serving Others</p>
+    </div>
+    
+    <div class="footer-center">
+        <p>&copy; 2026 The Three Are One God Church. All rights reserved.</p>
+    </div>
+</footer>
+
+<style>
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+      background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>

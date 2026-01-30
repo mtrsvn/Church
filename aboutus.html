@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Three Are One God Church | About Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    /* SHARED STYLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* HERO */
+    #about-hero {
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 20px;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      background-color: #1f4e79;
+    }
+
+    #about-hero.fade {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .hero h1 { font-size: 48px; margin-bottom: 10px; }
+    .hero p { font-size: 18px; opacity: 0.9; }
+
+    /* CONTAINER */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: -60px auto 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* WHO WE ARE CARD */
+    .card {
+      background: linear-gradient(135deg, #c6dbef, #eff3ff);
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom: 30px;
+      color: #1f1f1f;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+      animation-delay: 0.3s;
+    }
+
+    .card h2 { 
+      color: #1f4e79; 
+      font-size: 32px; 
+      margin-bottom: 20px;
+      border-bottom: 3px solid #c6dbef;
+      display: inline-block;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .mv-item {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-top: 5px solid #6baed6;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .mv-item:nth-child(1) { animation-delay: 0.5s; }
+    .mv-item:nth-child(2) { animation-delay: 0.7s; }
+
+    .mv-item i {
+      font-size: 30px;
+      color: #6baed6;
+      margin-bottom: 15px;
+    }
+
+    /* OUR HISTORY / FAITH SECTION */
+    .faith-section {
+      background: linear-gradient(135deg, #c6dbef, #9ecae1);
+      border: 1px solid #eef2f7;
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+      margin-bottom: 60px;
+      color: #1f1f1f;
+      opacity: 0;
+      transform: translateX(-50px);
+      animation: slideLeft 0.8s forwards;
+      animation-delay: 0.9s;
+    }
+
+    .faith-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      color: #1f4e79;
+    }
+
+    .faith-header i {
+      background: #1f4e79;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    .faith-item h3 { color: #1f4e79; font-size: 1.1rem; margin-bottom: 8px; }
+    .faith-item p { color: #1f1f1f; font-size: 0.95rem; line-height: 1.7; }
+
+    /* VALUES SECTION */
+    .values {
+      background: #f5f9fc;
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .values h2 {
+      font-size: 36px;
+      color: #1f4e79;
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+      animation-delay: 1.1s;
+    }
+
+    .values-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .value:nth-child(1) { animation-delay: 1.3s; }
+    .value:nth-child(2) { animation-delay: 1.5s; }
+    .value:nth-child(3) { animation-delay: 1.7s; }
+
+    .value i {
+      font-size: 35px;
+      background: linear-gradient(135deg, #c6dbef, #6baed6);
+      color: white;
+      padding: 18px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    /* ===== FOOTER STYLES ===== */
+    .main-footer {
+        background: linear-gradient(to right, #9ecae1, #6baed6);
+        color: white;
+        padding: 30px 50px;
+        display: flex;
+        align-items: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        min-height: 80px;
+    }
+
+    .footer-left h3 { margin: 0; font-size: 1.2rem; font-weight: bold; }
+    .footer-left p { margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9; }
+
+    .footer-center {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: auto;
+    }
+
+    .footer-center p {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+        .main-footer {
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        .footer-center {
+            position: static;
+            transform: none;
+            margin-top: 20px;
+        }
+        .footer-left { margin-bottom: 10px; }
+    }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideLeft { to { opacity: 1; transform: translateX(0); } }
+  </style>
+</head>
+<body>
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<section class="hero" id="about-hero"></section>
+
+<main class="container">
+  <section class="card">
+    <h2>Who We Are</h2>
+    <p>The Three Are One God Church is a Christ-centered community devoted to loving God, loving people, and serving others. Founded with a vision to spread the Gospel and build vibrant, faith-filled communities, our church brings together believers of all ages to worship, grow in discipleship, and impact society through outreach, service, and spiritual guidance. Guided by Biblical truth, authentic worship, and a loving community, we strive to transform lives and nurture generations to walk faithfully with God.</p>
+  </section>
+
+  <div class="mv-grid">
+    <div class="mv-item">
+      <i class="fas fa-bullseye"></i>
+      <h3>Our Mission</h3>
+      <p>"To firmly establish the Father-Sons Relationship, Leading to Maturity in Christ, In Order to Advance the Kingdom of God to the Nation Through Evangelism, Discipleship, Equipping, and Church Planting"</p>
+    </div>
+    <div class="mv-item">
+      <i class="fas fa-eye"></i>
+      <h3>Our Vision</h3>
+      <p>"We see an open door for the new generations of breakthrough sons, empowered by the Holy Spirit, Transforming Communities and Nations."</p>
+    </div>
+  </div>
+
+  <section class="faith-section">
+    <div class="faith-header">
+      <i class="fas fa-book"></i>
+      <h2>Our Church History</h2>
+    </div>
+    <div class="faith-item">
+      <p>The church's roots began in Damam, Saudi Arabia in 1985, where Ptr. Virgilio Medina formed Bible study cell groups. Upon returning to the Philippines, Medina, along with Ptr. Jesus Rivadeniera, Ptr. Bayani Guanzon, and others, formed the Three In One God Fellowship. It was officially registered with the SEC on April 12, 1991. After the original Board of Incorporators left, the remaining members formed The Three In One God International Ministries Inc. on February 14, 2013. The name was later amended to The Three Are One God Church International Inc., and it currently holds worship services across various parts of Luzon.</p>
+    </div>
+  </section>
+</main>
+
+
+<footer class="main-footer">
+    <div class="footer-left">
+        <h3>The Three Are One God Church</h3>
+        <p>Loving God, Loving People and Serving Others</p>
+    </div>
+
+    <div class="footer-center">
+        <p>&copy; 2026 The Three Are One God Church. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+  const heroImages = [
+    'assets/images/about1.jpg',
+    'assets/images/about2.jpg',
+    'assets/images/about3.jpg',
+    'assets/images/about4.jpg',
+    'assets/images/about5.jpg'
+  ];
+
+  let heroIndex = 0;
+  const aboutHero = document.getElementById('about-hero');
+
+  function changeHeroImage() {
+    aboutHero.style.backgroundImage = `url('${heroImages[heroIndex]}')`;
+    aboutHero.classList.remove('fade');
+    void aboutHero.offsetWidth; 
+    aboutHero.classList.add('fade');
+    heroIndex = (heroIndex + 1) % heroImages.length;
+  }
+
+  changeHeroImage();
+  setInterval(changeHeroImage, 2000);
+</script>
+
+</body>
+</html>

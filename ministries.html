@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Three Are One God Church | Ministries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: #333;
+}
+
+/* ===== PAGE ===== */
+.container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.page-title {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 50px;
+  animation: fadeDown 1s ease;
+}
+
+.page-title h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.page-title p {
+  opacity: 0.95;
+}
+
+/* ===== GRID ===== */
+.ministries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  transform: translateY(30px);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.card:nth-child(2){animation-delay:.2s}
+.card:nth-child(3){animation-delay:.4s}
+.card:nth-child(4){animation-delay:.6s}
+
+.card-header {
+  background: linear-gradient(135deg, #9ecae1, #6baed6);
+  padding: 25px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.card-header i {
+  font-size: 26px;
+  background: rgba(255,255,255,0.25);
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.card-header h3 {
+  font-size: 18px;
+}
+
+.card-header span {
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-body p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.info {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.info b {
+  color: #1f4e79;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0 22px;
+}
+
+.tags span {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #eaf3fb;
+  color: #3182bd;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #3182bd;
+  color: #fff;
+  padding: 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all .3s ease;
+}
+
+.btn:hover {
+  background: #255d8c;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+}
+</style>
+</head>
+<body>
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<div class="container">
+  <div class="page-title">
+    <h1>Our Ministries</h1>
+    <p>Serving God and the community with faith, love, and action</p>
+  </div>
+
+  <div class="ministries-grid">
+
+    <!-- MUSIC -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-music"></i>
+        <div>
+          <h3>Music / Worship Team</h3>
+          <span>All Ages</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Leading the congregation in heartfelt worship that glorifies God.</p>
+        <div class="info"><b>Schedule:</b> Weekly Rehearsals</div>
+        <div class="info"><b>Leader:</b> Daniel Rivera</div>
+        <div class="tags">
+          <span>Vocal Team</span>
+          <span>Instrumentalists</span>
+          <span>Sound & Tech</span>
+          <span>Songwriting</span>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScgDRKBbK_gSw0xLsO9ILg3iBivlIcZonObRHKCmkyqoioO5w/viewform?usp=publish-editor" class="btn" target="_blank" rel="noopener">
+          Get Involved
+        </a>
+      </div>
+    </div>
+
+    <!-- OUTREACH -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-heart"></i>
+        <div>
+          <h3>Outreach / Missions</h3>
+          <span>All Ages</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Sharing Christ’s love locally and globally through service.</p>
+        <div class="info"><b>Schedule:</b> Monthly Events</div>
+        <div class="info"><b>Leader:</b> Carlos De Leon</div>
+        <div class="tags">
+          <span>Community Outreach</span>
+          <span>Mission Trips</span>
+          <span>Feeding Programs</span>
+          <span>Prison Ministry</span>
+        </div>
+        <a href="PUT_GOOGLE_FORM_LINK_HERE" class="btn" target="_blank" rel="noopener">
+          Get Involved
+        </a>
+      </div>
+    </div>
+
+    <!-- PRAYER -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-hands-praying"></i>
+        <div>
+          <h3>Prayer Ministry</h3>
+          <span>All Ages</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Interceding for the church, community, and the world.</p>
+        <div class="info"><b>Schedule:</b> Thursday 7:00 PM</div>
+        <div class="info"><b>Leader:</b> Elena Santos</div>
+        <div class="tags">
+          <span>Prayer Meetings</span>
+          <span>Prayer Chain</span>
+          <span>Intercessory</span>
+          <span>Workshops</span>
+        </div>
+        <a href="PUT_GOOGLE_FORM_LINK_HERE" class="btn" target="_blank" rel="noopener">
+          Get Involved
+        </a>
+      </div>
+    </div>
+
+    <!-- MEN -->
+    <div class="card">
+      <div class="card-header">
+        <i class="fas fa-user"></i>
+        <div>
+          <h3>Men's Ministry</h3>
+          <span>Adult Men</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p>Building men of integrity, faith, and strong leadership.</p>
+        <div class="info"><b>Schedule:</b> First Saturday 8:00 AM</div>
+        <div class="info"><b>Leader:</b> Philip Ramos</div>
+        <div class="tags">
+          <span>Men's Breakfast</span>
+          <span>Bible Study</span>
+          <span>Service Projects</span>
+          <span>Accountability</span>
+        </div>
+        <a href="PUT_GOOGLE_FORM_LINK_HERE" class="btn" target="_blank" rel="noopener">
+          Get Involved
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+       background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>

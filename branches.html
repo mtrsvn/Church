@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Three Are One God Church | Branches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f5f9fc;
+  color: #333;
+}
+
+/* ===== PAGE HEADER WITH BACKGROUND IMAGE ===== */
+.page-header {
+  background:
+    linear-gradient(rgba(31,78,121,0.7), rgba(107,174,214,0.7)),
+    url("assets/images/church-bg.jpg") center/cover no-repeat;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s forwards;
+  animation-delay: 0.2s;
+}
+
+.page-header h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+/* SEARCH BAR */
+.search-container {
+  max-width: 600px;
+  margin: 30px auto 0;
+  position: relative;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 45px 14px 18px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-container i {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3182bd;
+}
+
+/* BRANCH GRID */
+.branches {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* BRANCH CARD */
+.branch-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform .3s;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s forwards;
+}
+
+.branch-card:hover {
+  transform: translateY(-6px);
+}
+
+.branch-card:nth-child(1) { animation-delay: 0.3s; }
+.branch-card:nth-child(2) { animation-delay: 0.5s; }
+.branch-card:nth-child(3) { animation-delay: 0.7s; }
+.branch-card:nth-child(4) { animation-delay: 0.9s; }
+
+.branch-header {
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: white;
+  padding: 25px;
+}
+
+.branch-body {
+  padding: 25px;
+}
+
+.branch-body p {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.branch-info {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.branch-info i {
+  color: #3182bd;
+  margin-right: 6px;
+}
+
+/* VIEW DETAILS BUTTON */
+.branch-btn a {
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  background: #3182bd;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.branch-btn a:hover {
+  background: #225ea8;
+}
+
+/* MEMBERS MODAL */
+#membersModal {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#membersModal .modal-content {
+  background: white;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80%;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 0.5s ease;
+}
+
+#membersModal.show .modal-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#membersModal h2 {
+  margin-bottom: 15px;
+  color: #1f4e79;
+  text-align: center;
+}
+
+#membersModal .close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 24px;
+  color: #3182bd;
+}
+
+#membersModal .member-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  background: #f5f9fc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.5s forwards;
+}
+
+#membersModal .search-container {
+  max-width: 100%;
+  margin: 10px 0 20px 0;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<section class="page-header">
+  <h1>Our Church Branches</h1>
+  <p>Serving communities with faith and love</p>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search branch or location...">
+    <i class="fas fa-search"></i>
+  </div>
+</section>
+
+<section class="branches" id="branchList">
+
+  <!-- Agoncillo Branch -->
+  <div class="branch-card" data-name="agoncillo batangas">
+    <div class="branch-header">
+      <h3>Agoncillo Branch</h3>
+      <p>Batangas</p>
+    </div>
+    <div class="branch-body">
+      <p>Our founding branch and largest congregation.</p>
+      <div class="branch-info"><i class="fas fa-users"></i> 500+ Members</div>
+      <div class="branch-info"><i class="fas fa-clock"></i> Est. 2005</div>
+      <div class="branch-btn"><a href="#">View Details</a></div>
+    </div>
+  </div>
+
+  <!-- Pamplona Branch -->
+  <div class="branch-card" data-name="pamplona camarines sur">
+    <div class="branch-header">
+      <h3>Pamplona Branch</h3>
+      <p>Camarines Sur</p>
+    </div>
+    <div class="branch-body">
+      <p>Serving the Bicol region with dedication.</p>
+      <div class="branch-info"><i class="fas fa-users"></i> 350+ Members</div>
+      <div class="branch-info"><i class="fas fa-clock"></i> Est. 2012</div>
+      <div class="branch-btn"><a href="#">View Details</a></div>
+    </div>
+  </div>
+
+  <!-- Parañaque Branch -->
+  <div class="branch-card" data-name="paranaque metro manila">
+    <div class="branch-header">
+      <h3>Parañaque Branch</h3>
+      <p>Metro Manila</p>
+    </div>
+    <div class="branch-body">
+      <p>Serving the NCR region with dedication.</p>
+      <div class="branch-info"><i class="fas fa-users"></i> 350+ Members</div>
+      <div class="branch-info"><i class="fas fa-clock"></i> Est. 2012</div>
+      <div class="branch-btn"><a href="#">View Details</a></div>
+    </div>
+  </div>
+
+  <!-- Cavite Branch -->
+  <div class="branch-card" data-name="imus cavite">
+    <div class="branch-header">
+      <h3>Cavite Branch</h3>
+      <p>Imus Cavite</p>
+    </div>
+    <div class="branch-body">
+      <p>Serving the Cavite region with dedication.</p>
+      <div class="branch-info"><i class="fas fa-users"></i> 350+ Members</div>
+      <div class="branch-info"><i class="fas fa-clock"></i> Est. 2012</div>
+      <div class="branch-btn"><a href="#">View Details</a></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MEMBERS MODAL -->
+<div id="membersModal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modalBranchName">Branch Members</h2>
+
+    <div class="search-container">
+      <input type="text" id="memberSearch" placeholder="Search member by name or position...">
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div id="memberList">
+      <!-- Members will be loaded here -->
+    </div>
+  </div>
+</div>
+
+<script>
+// Branch search
+const searchInput = document.getElementById("searchInput");
+const branchCards = document.querySelectorAll(".branch-card");
+
+searchInput.addEventListener("keyup", () => {
+  const value = searchInput.value.toLowerCase();
+  branchCards.forEach(card => {
+    card.style.display = card.dataset.name.includes(value) ? "block" : "none";
+  });
+});
+
+// Sample members data
+const branchMembers = {
+  "agoncillo batangas": [
+    { name: "Mayeth Encarnacion", position: "Pastor" },
+    { name: "Faye Balani", position: "Youth Leader/Song Leader" },
+    { name: "Gabriel Balani", position: "Drummer" },
+    { name: "Evangel Balani", position: "Emcee/ Teacher" },
+    { name: "Mary Frezy Balani", position: "Song Leader" },
+    { name: "Judiel Balani", position: "Song Leader" },
+    { name: "Mark Niel Encarnacion", position: "Youth President" },
+    { name: "Mark John Encarnacion", position: "Guitarist" },
+    { name: "Justlyn Encarnacion", position: "Drummer" },
+    { name: "Tessie Encarnacion", position: "Member" },
+    { name: "Diosa Matias", position: "Member" },
+    { name: "Nickie Matias", position: "Secretary" }
+  ],
+  "pamplona camarines sur": [
+    { name: "Anna Delos Reyes", position: "Pastor" },
+    { name: "Josefa Bautista", position: "Song Leader" },
+    { name: "Kevin Lim", position: "Guitarist" },
+    { name: "Claire Santos", position: "Choir Member" },
+    { name: "Miguel Ortega", position: "Usher" }
+  ],
+  "paranaque metro manila": [
+    { name: "Daniel Cruz", position: "Pastor" },
+    { name: "Sophia Reyes", position: "Song Leader" },
+    { name: "Rafael Lim", position: "Keyboardist" },
+    { name: "Lara Tan", position: "Choir Member" },
+    { name: "Vincent Torres", position: "Drummer" }
+  ],
+  "imus cavite": [
+    { name: "Rico Sumido", position: "Pastor" },
+    { name: "Ailene Ablan", position: "Song Leader" },
+    { name: "Melody Sumido", position: "Pastora" },
+    { name: "Lara Tan", position: "Choir Member" },
+    { name: "Vincent Torres", position: "Drummer" }
+  ]
+};
+
+// Modal elements
+const membersModal = document.getElementById("membersModal");
+const memberListDiv = document.getElementById("memberList");
+const modalBranchName = document.getElementById("modalBranchName");
+const memberSearch = document.getElementById("memberSearch");
+const closeModal = document.querySelector("#membersModal .close");
+
+// Show members on "View Details"
+document.querySelectorAll(".branch-btn a").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const branchCard = btn.closest(".branch-card");
+    const branchKey = branchCard.dataset.name;
+
+    // Update modal title
+    modalBranchName.textContent = branchCard.querySelector("h3").textContent + " Members";
+
+    // Load members
+    const members = branchMembers[branchKey] || [];
+    renderMembers(members);
+
+    membersModal.style.display = "flex";
+    membersModal.classList.add("show");
+    memberSearch.value = "";
+  });
+});
+
+// Close modal
+closeModal.addEventListener("click", () => {
+  membersModal.style.display = "none";
+  membersModal.classList.remove("show");
+});
+window.addEventListener("click", e => {
+  if(e.target === membersModal){
+    membersModal.style.display = "none";
+    membersModal.classList.remove("show");
+  }
+});
+
+// Render members function
+function renderMembers(members) {
+  memberListDiv.innerHTML = "";
+  if(members.length === 0){
+    memberListDiv.innerHTML = "<p>No members found.</p>";
+    return;
+  }
+  members.forEach((m, index) => {
+    const div = document.createElement("div");
+    div.classList.add("member-item");
+    div.style.animationDelay = `${index * 0.1}s`;
+    div.textContent = `${m.name} - ${m.position}`;
+    memberListDiv.appendChild(div);
+  });
+}
+
+// Search members in modal
+memberSearch.addEventListener("keyup", () => {
+  const value = memberSearch.value.toLowerCase();
+  const members = Array.from(memberListDiv.children);
+  members.forEach(memberDiv => {
+    memberDiv.style.display = memberDiv.textContent.toLowerCase().includes(value) ? "flex" : "none";
+  });
+});
+</script>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="footer-left">
+        <h3>The Three Are One God Church</h3>
+        <p>Loving God, Loving People and Serving Others</p>
+    </div>
+    
+    <div class="footer-center">
+        <p>&copy; 2026 The Three Are One God Church. All rights reserved.</p>
+    </div>
+</footer>
+
+<style>
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+      background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>

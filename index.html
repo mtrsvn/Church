@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Three Are One God Church</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Welcome image animation */
+      #welcome-image {
+        width: 100%;
+        height: 400px; /* adjust as needed */
+        background-size: cover;
+        background-position: center;
+        transition: background-image 1s ease-in-out;
+        opacity: 0;
+        animation: fadeInImage 1s ease forwards;
+        animation-delay: 0.3s;
+      }
+
+      #welcome-image.fade {
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInImage {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ===== HERO ANIMATION ===== */
+      .hero-content {
+        opacity: 0;
+        transform: translateY(50px);
+        animation: slideFadeIn 1s ease forwards;
+        animation-delay: 0.3s; /* same timing as buttons so they slide together */
+      }
+
+      .hero-buttons a {
+        opacity: 0;
+        transform: translateY(50px); /* match hero-content movement */
+        animation: slideFadeIn 1s ease forwards; /* same duration */
+        animation-delay: 0.3s; /* same delay so all animate simultaneously */
+      }
+
+      @keyframes slideFadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== INFO CARDS ANIMATION ===== */
+      .info .card {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 0.8s ease forwards;
+        /* changed: extra-thin border on desktop/web */
+        border: 0.1px solid #1f4e79;
+        border-radius: 6px;
+      }
+
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* --- Updated: make cards stack on small screens, use extra-thin #1f4e79 border and spacing --- */
+      @media (max-width: 768px) {
+        .info {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem; /* space between stacked cards */
+          padding: 1rem;
+          align-items: stretch;
+        }
+
+        .info .card {
+          width: 100%;
+          box-sizing: border-box;
+          background: #ffffff;
+          border: 0.1px solid #1f4e79 !important; /* changed: extra-thin solid border in requested color */
+          border-radius: 8px;
+          padding: 12px;
+          box-shadow: none;
+          transform: none; /* avoid translate on initial layout */
+          opacity: 1; /* ensure visible if animation already ran */
+        }
+
+        .info .card i {
+          margin-bottom: 6px;
+          display: inline-block;
+        }
+      }
+
+      /* ===== WELCOME SECTION ===== */
+      .welcome-text h2,
+      .welcome-text p,
+      .welcome-text a {
+        opacity: 0;
+        transform: translateX(-30px);
+        animation: slideLeftFadeIn 0.8s ease forwards;
+      }
+      .welcome-text h2 {
+        animation-delay: 0.3s;
+      }
+      .welcome-text p {
+        animation-delay: 0.5s;
+      }
+      .welcome-text a {
+        animation-delay: 0.7s;
+      }
+
+      @keyframes slideLeftFadeIn {
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ===== CORE VALUES ANIMATION ===== */
+      .value {
+        opacity: 0;
+        transform: translateY(50px);
+        animation: fadeUp 0.8s ease forwards;
+      }
+
+      .value:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+      .value:nth-child(2) {
+        animation-delay: 0.5s;
+      }
+      .value:nth-child(3) {
+        animation-delay: 0.7s;
+      }
+      .value:nth-child(4) {
+        animation-delay: 0.9s;
+      }
+
+      /* ===== BUTTON BASE & WHITE STYLES ===== */
+      .btn {
+        display: inline-block;
+        padding: 0.6rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn.primary:hover,
+      .btn.primary:focus,
+      .btn.primary:active {
+        background: #ffffff;
+        color: #1f4e79; /* matches hero overlay blue */
+        border: 2px solid rgba(31, 78, 121, 0.06);
+        box-shadow: 0 6px 18px rgba(31, 78, 121, 0.08);
+      }
+      .btn.secondary:hover,
+      .btn.secondary:focus,
+      .btn.secondary:active {
+        background: transparent !important;
+        color: #ffffff !important;
+        border: 2px solid #ffffff !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+      }
+      /* Primary white button */
+      .btn.primary {
+        font-weight: 600;
+        background: #ffffff;
+        color: #1f4e79; /* matches hero overlay blue */
+        border: 2px solid rgba(31, 78, 121, 0.06);
+        box-shadow: 0 6px 18px rgba(31, 78, 121, 0.08);
+      }
+
+      /* Secondary white button (subtle / outlined) */
+      .btn.secondary {
+        font-weight: 600;
+        background: transparent;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        box-shadow: none;
+        opacity: 1;
+        transition: 0.3s; /* smooth effect */
+      }
+
+      .btn:focus {
+        transition: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+        outline: none !important;
+        background-color: unset;
+        color: unset;
+        border-color: unset;
+      }
+
+      /* Force navbar toggler to #1f4e79, including border */
+      .navbar-toggler {
+        border-color: #1f4e79 !important;
+        color: #1f4e79 !important;
+        padding: .25rem .5rem;
+      }
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%20fill='none'%20stroke='%231f4e79'%20stroke-width='2'%20stroke-linecap='round'%3E%3Cpath%20d='M4%207h22M4%2015h22M4%2023h22'/%3E%3C/svg%3E") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 1.25rem 1.25rem !important;
+        width: 1.5rem !important;
+        height: 1.5rem !important;
+        background-color: transparent !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+      }
+      /* Active state */
+      .navbar-toggler:not(.collapsed) {
+        color: #1f4e79;
+      }
+      .navbar-toggler:not(.collapsed) .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%20fill='none'%20stroke='%236BAED6'%20stroke-width='2'%20stroke-linecap='round'%3E%3Cpath%20d='M4%207h22M4%2015h22M4%2023h22'/%3E%3C/svg%3E") !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+    <script src="components/navbar.js"></script>
+
+    <!-- HERO SECTION -->
+    <section
+      class="hero"
+      style="
+        background-image:
+          linear-gradient(rgba(31, 78, 121, 0.75), rgba(31, 78, 121, 0.75)),
+          url(&quot;assets/images/hero.jpg&quot;);
+      "
+    >
+      <div class="hero-content">
+        <h1>Welcome to The Three Are One God Church</h1>
+        <p>Loving God, Loving People and Serving Others</p>
+        <p>
+          A place where faith grows, lives transform, and communities thrive
+        </p>
+        <div class="hero-buttons">
+          <a class="btn primary" href="get-involved.html" role="button"
+            >Get Involved</a
+          >
+          <a class="btn secondary" href="aboutus.html" role="button"
+            >Learn More</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO CARDS -->
+    <section class="info">
+      <div class="card">
+        <i class="fas fa-calendar"></i>
+        <h3>Sunday Service</h3>
+        <p>Every Sunday</p>
+        <span>9:00 AM & 11:00 AM</span>
+      </div>
+      <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>Midweek Service</h3>
+        <p>Every Wednesday</p>
+        <span>5:00 PM</span>
+      </div>
+      <div class="card">
+        <i class="fas fa-location-dot"></i>
+        <h3>Multiple Locations</h3>
+        <p>5 Branches Nationwide</p>
+        <span>Find a Branch →</span>
+      </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome">
+      <div class="welcome-text">
+        <h2>Welcome Home</h2>
+        <p>
+          The Three Are One God Church is a vibrant, multi-generational
+          community of believers dedicated to glorifying God through worship,
+          fellowship, and service. We are committed to transforming lives,
+          through the power of the Gospel.
+        </p>
+        <a class="btn primary">Our Story</a>
+      </div>
+      <div class="welcome-image" id="welcome-image"></div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="values">
+      <h2>Our Core Values</h2>
+      <p class="subtitle">
+        These principles guide everything we do as a church community
+      </p>
+
+      <div class="values-container">
+        <div class="value">
+          <i class="fas fa-cross"></i>
+          <h4>Biblical Truth</h4>
+          <p>
+            Believing the Bible is the inspired, authoritative Word of God and
+            the foundation for all belief and practice.
+          </p>
+        </div>
+        <div class="value">
+          <i class="fas fa-heart"></i>
+          <h4>Authentic Worship</h4>
+          <p>
+            Worshipping God with passion, reverence, and authenticity, both
+            corporately and individually.
+          </p>
+        </div>
+        <div class="value">
+          <i class="fas fa-handshake"></i>
+          <h4>Transforming Discipleship</h4>
+          <p>
+            Committing to lifelong spiritual growth and helping others become
+            mature followers of Christ.
+          </p>
+        </div>
+        <div class="value">
+          <i class="fas fa-dove"></i>
+          <h4>Loving Community</h4>
+          <p>
+            Cultivating genuine relationships where people can belong, be known,
+            and be loved.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      <div class="footer-left">
+        <h3>The Three Are One God Church</h3>
+        <p>Loving God, Loving People and Serving Others</p>
+      </div>
+
+      <div class="footer-center">
+        <p>&copy; 2026 The Three Are One God Church. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <style>
+      /* ===== FOOTER STYLES ===== */
+      .main-footer {
+        /* Gradient background */
+        background: linear-gradient(to right, #9ecae1, #6baed6);
+        color: white;
+        padding: 30px 50px;
+        display: flex;
+        align-items: center;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        min-height: 80px;
+      }
+
+      .footer-left h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      .footer-left p {
+        margin: 5px 0 0 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+      }
+
+      .footer-center {
+        /* Centers the copyright */
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: auto;
+      }
+
+      .footer-center p {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        white-space: nowrap;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .main-footer {
+          flex-direction: column;
+          text-align: center;
+          padding: 20px;
+        }
+        .footer-center {
+          position: static;
+          transform: none;
+          margin-top: 20px;
+        }
+        .footer-left {
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+
+    <!-- JS for Welcome Image Slideshow -->
+    <script>
+      const images = [
+        "assets/images/welcome.jpg",
+        "assets/images/welcome2.jpg",
+        "assets/images/welcome3.jpg",
+      ];
+
+      let currentIndex = 0;
+      const welcomeImage = document.getElementById("welcome-image");
+
+      function changeImage() {
+        welcomeImage.style.backgroundImage = `url('${images[currentIndex]}')`;
+
+        // optional fade effect
+        welcomeImage.classList.remove("fade");
+        void welcomeImage.offsetWidth; // trigger reflow
+        welcomeImage.classList.add("fade");
+
+        currentIndex = (currentIndex + 1) % images.length;
+      }
+
+      // Initial image
+      changeImage();
+
+      // Change every 2 seconds
+      setInterval(changeImage, 2000);
+    </script>
+  </body>
+</html>

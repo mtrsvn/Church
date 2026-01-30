@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Three Are One God Church | Contact</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #9ecae1, #c6dbef);
+  color: #333;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-container {
+  max-width: 1200px;
+  margin: 70px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 30px;
+  animation: fadeUp 1s ease;
+}
+
+/* GLASS EFFECT BOX */
+.glass {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+}
+
+/* LEFT FORM */
+.contact-form {
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  animation: fadeUp 1.2s ease;
+}
+
+.contact-form h2 {
+  margin-bottom: 25px;
+  color: #4a90c2;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+  font-size: 14px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6baed6;
+  box-shadow: 0 0 0 3px rgba(107,174,214,0.25);
+}
+
+.form-group textarea {
+  resize: none;
+  height: 130px;
+}
+
+/* SEND BUTTON */
+.send-btn {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.send-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* RIGHT INFO */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  animation: fadeUp 1.4s ease;
+}
+
+.info-box {
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.info-box:hover {
+  transform: translateY(-5px);
+}
+
+.info-box h3 {
+  margin-bottom: 15px;
+  color: #4a90c2;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.info-item i {
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  margin-right: 12px;
+}
+
+/* OFFICE HOURS */
+.hours {
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  color: #fff;
+}
+
+.hours h3,
+.hours p,
+.hours span {
+  color: #fff;
+}
+
+.hours p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* SOCIAL */
+.social-icons a {
+  margin-right: 10px;
+  font-size: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #c6dbef, #6baed6);
+  padding: 12px;
+  border-radius: 10px;
+  display: inline-block;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.social-icons a:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div id="navbar"></div>
+<script src="components/navbar.js"></script>
+
+<!-- ===== CONTACT CONTENT ===== -->
+<section class="contact-container">
+
+  <!-- LEFT -->
+  <div class="contact-form glass">
+    <h2>Send Us a Message</h2>
+
+    <div class="form-group">
+      <label>Your Name *</label>
+      <input type="text" placeholder="John Doe">
+    </div>
+
+    <div class="form-group">
+      <label>Email Address *</label>
+      <input type="email" placeholder="john@example.com">
+    </div>
+
+    <div class="form-group">
+      <label>Subject *</label>
+      <input type="text" placeholder="How can we help you?">
+    </div>
+
+    <div class="form-group">
+      <label>Message *</label>
+      <textarea placeholder="Write your message here..."></textarea>
+    </div>
+
+    <button class="send-btn">
+      <i class="fas fa-paper-plane"></i> Send Message
+    </button>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="contact-info">
+
+    <div class="info-box glass">
+      <h3>Get in Touch</h3>
+
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div>info@gracechurch.ph<br>admin@gracechurch.ph</div>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <div>Main Office: +63 917 000 0000<br>Prayer Line: +63 917 111 1111</div>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-location-dot"></i>
+        <div>Barangay Santa Cruz<br>Agoncillo, Batangas<br>Philippines</div>
+      </div>
+    </div>
+
+    <div class="info-box hours">
+      <h3>Office Hours</h3>
+      <p><span>Monday - Friday</span><span>9:00 AM - 5:00 PM</span></p>
+      <p><span>Saturday</span><span>9:00 AM - 12:00 PM</span></p>
+      <p><span>Sunday</span><span>Closed (Worship Services)</span></p>
+    </div>
+
+    <div class="info-box glass">
+      <h3>Connect With Us</h3>
+      <div class="social-icons">
+        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+/* ===== FOOTER STYLES ===== */
+.main-footer {
+    /* Gradient background */
+       background: linear-gradient(to right, #9ecae1, #6baed6);
+    color: white;
+    padding: 30px 50px;
+    display: flex;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+    min-height: 80px;
+}
+
+.footer-left h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.footer-left p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.footer-center {
+    /* Centers the copyright */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    width: auto;
+}
+
+.footer-center p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+    .footer-center {
+        position: static;
+        transform: none;
+        margin-top: 20px;
+    }
+    .footer-left {
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+
+</body>
+</html>
